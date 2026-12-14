@@ -21,9 +21,10 @@ jobs:
       - name: Extract ZIP
         run: unzip -q maniqui-fabric-1.20.4.zip -d project
 
-      - name: Build mod
+            - name: Build mod
         run: |
           BUILD_FILE=$(find project -name build.gradle -print -quit)
+          sed -i 's/1\.5\.8/1.6.5/g' "$BUILD_FILE"
           PROJECT_DIR=$(dirname "$BUILD_FILE")
           gradle -p "$PROJECT_DIR" build
 
